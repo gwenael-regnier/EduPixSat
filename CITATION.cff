@@ -6,6 +6,7 @@ version: "2.1.0"
 date-released: "2026-12-07"
 license: MIT
 url: "https://edupixsat.grweb.fr/"
+repository-code: "https://github.com/gwenael-regnier/EduPixSat"
 authors:
   - family-names: "Régnier"
     given-names: "Gwenaël"

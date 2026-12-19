@@ -4,7 +4,7 @@ A stand-alone educational web application for **reading satellite images**, **cl
 
 Designed for teaching geography in secondary schools. Author: Gwenaël Régnier — contact: edupixsat@grweb.fr
 
-**Try it online: <https://edupixsat.grweb.fr/>** — teaching resources (French): <https://www.satellite.grweb.fr> — image search tool: [PixSat Go](https://pixsatgo.grweb.fr/)
+**Try it online: <https://edupixsat.grweb.fr/>** — source code: <https://github.com/gwenael-regnier/EduPixSat> — teaching resources (French): <https://www.satellite.grweb.fr> — image search tool: [PixSat Go](https://pixsatgo.grweb.fr/)
 
 ![EduPixSat: a satellite image of Cairo and its sketch classified into four classes](docs/capture-ecran.jpg)
 

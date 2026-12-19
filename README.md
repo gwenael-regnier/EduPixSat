@@ -4,7 +4,7 @@ Application web éducative pour **lire des images satellite**, les **classer** e
 
 Conçue pour l'enseignement de la géographie dans le secondaire. Auteur : Gwenaël Régnier — contact : edupixsat@grweb.fr
 
-**Essayer en ligne : <https://edupixsat.grweb.fr/>** — ressources pédagogiques : <https://www.satellite.grweb.fr> — recherche d'images pour l'application : [PixSat Go](https://pixsatgo.grweb.fr/)
+**Essayer en ligne : <https://edupixsat.grweb.fr/>** — code source : <https://github.com/gwenael-regnier/EduPixSat> — ressources pédagogiques : <https://www.satellite.grweb.fr> — recherche d'images pour l'application : [PixSat Go](https://pixsatgo.grweb.fr/)
 
 ![EduPixSat : une image satellite du Caire et son croquis classé en quatre classes](docs/capture-ecran.jpg)
 
