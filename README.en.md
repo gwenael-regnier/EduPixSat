@@ -1,5 +1,7 @@
 # EduPixSat — From the satellite to the pixel
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25422583.svg)](https://doi.org/10.5281/zenodo.25422583)
+
 A stand-alone educational web application for **reading satellite images**, **classifying** them and producing a **map sketch** in class (legend, scale, symbols, PNG export). No installation, no application server, no account. The interface is available in French and English.
 
 Designed for teaching geography in secondary schools. Author: Gwenaël Régnier — contact: edupixsat@grweb.fr
@@ -42,4 +44,6 @@ Source code: MIT License, © 2026 Gwenaël Régnier. **Exception:** the logo (`a
 
 ## Citation
 
-See `CITATION.cff`.
+Régnier, G. (2026). *EduPixSat — Du satellite au pixel* (version 2.1.0) [Software]. Zenodo. <https://doi.org/10.5281/zenodo.25422584>
+
+DOI [10.5281/zenodo.25422583](https://doi.org/10.5281/zenodo.25422583) stands for all versions and always resolves to the latest; the DOI above cites version 2.1.0 exactly. See also `CITATION.cff`.

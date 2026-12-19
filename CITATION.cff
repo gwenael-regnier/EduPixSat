@@ -5,6 +5,14 @@ type: software
 version: "2.1.0"
 date-released: "2026-12-07"
 license: MIT
+doi: "10.5281/zenodo.25422583"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25422584"
+    description: "DOI de la version 2.1.0 (Zenodo)"
+  - type: doi
+    value: "10.5281/zenodo.25422583"
+    description: "DOI de toutes les versions (Zenodo)"
 url: "https://edupixsat.grweb.fr/"
 repository-code: "https://github.com/gwenael-regnier/EduPixSat"
 authors:

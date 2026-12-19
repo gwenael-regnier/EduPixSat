@@ -1,5 +1,7 @@
 # EduPixSat — Du satellite au pixel
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25422583.svg)](https://doi.org/10.5281/zenodo.25422583)
+
 Application web éducative pour **lire des images satellite**, les **classer** et réaliser en classe un **croquis cartographique** (légende, échelle, figurés, export PNG). Application autonome, sans installation ni serveur applicatif, ni compte. Elle tient dans une page HTML qui s'appuie sur `geotiff.js` et deux images, fournis avec elle. Interface en français et en anglais. English summary: [README.en.md](README.en.md).
 
 Conçue pour l'enseignement de la géographie dans le secondaire. Auteur : Gwenaël Régnier — contact : edupixsat@grweb.fr
@@ -87,7 +89,9 @@ Fichier JSON (`format: "EduPixSatCarto"`, version 1.4.0) qui contient le croquis
 
 ## Citer ce logiciel
 
-Voir `CITATION.cff`. Journal des versions : `CHANGELOG.md`. Composants tiers : `THIRD-PARTY-NOTICES.md`.
+Régnier, G. (2026). *EduPixSat — Du satellite au pixel* (version 2.1.0) [Logiciel]. Zenodo. <https://doi.org/10.5281/zenodo.25422584>
+
+Le DOI [10.5281/zenodo.25422583](https://doi.org/10.5281/zenodo.25422583) désigne l'ensemble des versions et renvoie toujours à la plus récente ; le DOI ci-dessus cite précisément la version 2.1.0. Voir aussi `CITATION.cff`. Journal des versions : `CHANGELOG.md`. Composants tiers : `THIRD-PARTY-NOTICES.md`.
 
 ## Licence
 
