@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25422583.svg)](https://doi.org/10.5281/zenodo.25422583)
 
-A stand-alone educational web application for **reading satellite images**, **classifying** them and producing a **map sketch** in class (legend, scale, symbols, PNG export). No installation, no application server, no account. The interface is available in French and English.
+A stand-alone educational web application for **reading satellite images**, **processing** them (colour composites, pixel classification) and producing a **map sketch** in class (legend, scale, symbols, PNG export). No installation, no application server, no account. The interface is available in French and English.
 
 Designed for teaching geography in secondary schools. Author: Gwenaël Régnier — contact: edupixsat@grweb.fr
 
@@ -13,7 +13,7 @@ Designed for teaching geography in secondary schools. Author: Gwenaël Régnier 
 ## What it does
 
 - opens GeoTIFF images (local file or link) and sets colour composites (bands, stretch);
-- classifies the image: guided classification (reference classes) or K-means;
+- processes the image by pixel classification: guided classification (reference classes) or K-means;
 - corrects the classification (pixel, cluster and polygon clean-up modes);
 - builds a map sketch: legend, scale, north arrow, text, point, line and area symbols;
 - saves work as `.pix` files and exports the sketch as PNG;

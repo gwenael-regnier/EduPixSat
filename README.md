@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25422583.svg)](https://doi.org/10.5281/zenodo.25422583)
 
-Application web éducative pour **lire des images satellite**, les **classer** et réaliser en classe un **croquis cartographique** (légende, échelle, figurés, export PNG). Application autonome, sans installation ni serveur applicatif, ni compte. Elle tient dans une page HTML qui s'appuie sur `geotiff.js` et deux images, fournis avec elle. Interface en français et en anglais. English summary: [README.en.md](README.en.md).
+Application web éducative pour **lire des images satellite**, les **traiter** (compositions colorées, classification des pixels) et réaliser en classe un **croquis cartographique** (légende, échelle, figurés, export PNG). Application autonome, sans installation ni serveur applicatif, ni compte. Elle tient dans une page HTML qui s'appuie sur `geotiff.js` et deux images, fournis avec elle. Interface en français et en anglais. English summary: [README.en.md](README.en.md).
 
 Conçue pour l'enseignement de la géographie dans le secondaire. Auteur : Gwenaël Régnier — contact : edupixsat@grweb.fr
 
@@ -13,7 +13,7 @@ Conçue pour l'enseignement de la géographie dans le secondaire. Auteur : Gwena
 ## Ce que fait l'application
 
 - ouvrir des images GeoTIFF (fichier local ou lien) et régler les compositions colorées (bandes, étirement) ;
-- classer l'image : classification guidée (classes de référence) ou K-means ;
+- traiter l'image par classification des pixels : classification guidée (classes de référence) ou K-means ;
 - corriger la classification (modes Pixel, Grappe et Nettoyage par zone polygonale) ;
 - réaliser un croquis : légende, échelle, nord, textes, figurés ponctuels, linéaires et surfaciques ;
 - enregistrer le travail au format `.pix` et exporter le croquis en PNG ;

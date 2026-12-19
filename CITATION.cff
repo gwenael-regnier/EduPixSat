@@ -21,7 +21,7 @@ authors:
     email: "edupixsat@grweb.fr"
 abstract: >-
   Application web éducative, autonome et sans installation, pour lire des images
-  satellite GeoTIFF, les classer et réaliser un croquis cartographique en classe
+  satellite GeoTIFF, les traiter (compositions colorées, classification des pixels) et réaliser un croquis cartographique en classe
   (légende, échelle, figurés, export PNG). Interface française et anglaise.
 keywords:
   - télédétection
