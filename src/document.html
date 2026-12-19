@@ -1,0 +1,329 @@
+<!doctype html>
+<!--
+EduPixSat — Du satellite au pixel
+Application web éducative de lecture et de cartographie d’images satellite.
+Version affichée : voir EDUPIXSAT_CONFIG (src/config.js).
+
+EduPixSat est diffusé sous licence MIT (voir le fichier LICENSE du dépôt).
+La mention de copyright et le texte de la licence doivent être conservés.
+Le logo et l’image d’accueil sont exclus de cette licence (droits réservés).
+
+Auteur : Gwenaël Régnier — Contact : edupixsat@grweb.fr
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Gwenaël Régnier">
+  <meta name="copyright" content="© 2026 Gwenaël Régnier">
+  <meta name="license" content="MIT">
+  <meta name="application-name" content="EduPixSat">
+  <meta name="version" content="">
+  <script>@@EDUPIXSAT_CONFIG@@</script>
+  <script>@@EDUPIXSAT_I18N_CORE@@</script>
+  <script>@@EDUPIXSAT_I18N_FR@@</script>
+  <script>@@EDUPIXSAT_I18N_EN@@</script>
+  <link rel="license" href="https://opensource.org/license/mit">
+  <title data-i18n="app.title">EduPixSat — Du satellite au pixel</title>
+  
+  <link rel="preload" as="image" href="./EduPixSat_img.jpg">
+
+  <style>@@EDUPIXSAT_STYLES@@</style>
+</head>
+<body class="hasSplash">
+<div id="splash" role="button" aria-label="Ouvrir EduPixSat" data-i18n-aria-label="app.open" title="Cliquer pour démarrer" data-i18n-title="app.start">
+  <div class="wrap">
+    <img class="hero" src="./EduPixSat_img.jpg" alt="EduPixSat — Du satellite au pixel">
+    <div class="credit" data-edupixsat-text="credit"></div>
+</div>
+</div>
+<script>@@EDUPIXSAT_SPLASH@@</script>
+
+<div id="busyOverlay" aria-live="polite" aria-hidden="true">
+  <div class="box">
+    <div class="msg" id="busyOverlayMsg" data-i18n="busy.loading">Chargement en cours...</div>
+    <div class="sub" id="busyOverlaySub" data-i18n="busy.wait">Merci de patienter.</div>
+    <div id="busyOverlayProgressWrap" aria-hidden="true">
+      <div id="busyOverlayProgressTrack" role="progressbar" aria-label="Progression du chargement" data-i18n-aria-label="busy.progress" aria-valuemin="0" aria-valuemax="100">
+        <div id="busyOverlayProgressBar"></div>
+      </div>
+      <div id="busyOverlayProgressText"></div>
+    </div>
+    <div id="busyOverlayActions">
+      <button id="busyOverlayCancel" type="button" data-i18n="common.cancel">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<div id="app">
+  <header id="menubar" aria-label="Menu principal" data-i18n-aria-label="menu.main">
+    <div class="brand">
+      <img src="./EduPixSat-Logo.jpg" alt="Logo EduPixSat" style="width:30px; height:30px; object-fit:cover; border-radius:8px; border:1px solid rgba(0,0,0,.12);">
+      <div class="t">
+        <div class="name">EduPixSat</div>
+        <div class="tag" data-i18n="app.tagline">Du satellite au pixel</div>
+      </div>
+    </div>
+
+    <div class="languageSwitch" role="group" aria-label="Langue" data-i18n-aria-label="language.label">
+      <button id="langFr" class="langBtn" type="button" data-lang="fr" data-i18n="language.fr" aria-pressed="true">FR</button>
+      <button id="langEn" class="langBtn" type="button" data-lang="en" data-i18n="language.en" aria-pressed="false">EN</button>
+    </div>
+    <button id="hamburger" class="mBtn" type="button" aria-label="Ouvrir le menu" data-i18n-aria-label="menu.open" aria-expanded="false" title="Menu">☰</button>
+    <nav class="menus" aria-label="Menus" data-i18n-aria-label="menu.menus">
+      <div class="menuWrap" data-menu="file">
+        <div class="mBtn" role="button" tabindex="0" data-i18n="menu.file">Fichier</div>
+        <div class="drop" role="menu" aria-label="Fichier" data-i18n-aria-label="menu.file">
+          <button type="button" data-action="openFile" data-i18n="menu.file.open_pc">Charger une image depuis le PC</button>
+          <!--examples--><button type="button" data-action="openServerList" data-i18n="menu.file.open_list">Choisir une image dans la liste</button><!--/examples-->
+		  <div class="sep"></div>
+          <button type="button" data-action="importCartoPix" data-i18n="menu.file.import_pix">Importer un croquis (.pix)</button>
+          <!--examples--><button type="button" data-action="openCartoList" data-i18n="menu.file.examples">Voir des exemples de croquis</button><!--/examples-->
+          <div class="sep"></div>
+                    <button type="button" data-action="showInfos" data-i18n="menu.file.info">Infos image</button>
+        </div>
+      </div>
+
+      <div class="menuWrap" data-menu="image">
+        <div class="mBtn" role="button" tabindex="0" data-i18n="menu.image">Image</div>
+        <div class="drop" role="menu" aria-label="Image" data-i18n-aria-label="menu.image">
+          <button type="button" data-action="panelImage" data-i18n="menu.image.combine">Combiner les bandes…</button>
+          <button type="button" data-action="openRGB" data-i18n="menu.image.visualize">Visualiser l'image satellite</button>
+<button type="button" data-action="openBand1" data-i18n="menu.image.band1">Voir bande 1</button>
+          <button type="button" data-action="openBand2" data-i18n="menu.image.band2">Voir bande 2</button>
+          <button type="button" data-action="openBand3" data-i18n="menu.image.band3">Voir bande 3</button>
+          <div class="sep"></div>
+          <button type="button" data-action="compareImages" data-i18n="menu.image.compare">Comparer deux images…</button>
+        </div>
+      </div>
+
+      
+      <div class="menuWrap" data-menu="localisation">
+        <div class="mBtn" role="button" tabindex="0" data-i18n="menu.location">Localisation</div>
+      </div>
+
+      <div class="menuWrap" data-menu="analyse">
+        <div class="mBtn" role="button" tabindex="0" data-i18n="menu.analysis">Analyse</div>
+        <div class="drop" role="menu" aria-label="Analyse" data-i18n-aria-label="menu.analysis">
+          <button type="button" data-action="toggleSpectral" data-i18n="menu.analysis.spectral">Signature spectrale</button>
+          <button type="button" data-action="toggleClassify" data-i18n="menu.analysis.guided">Croquis - classification guidée</button>
+          <div class="sep"></div>
+          <div class="menu-section-label" role="presentation" data-i18n="menu.analysis.advanced">Fonctions avancées</div>
+          <button type="button" data-action="openAutoClassify" data-i18n="menu.analysis.auto">Croquis - classification automatique</button>
+          <button type="button" data-action="openDiachronie" data-i18n="menu.analysis.diachrony">Croquis diachronique</button>
+        </div>
+      </div>
+
+      <div class="menuWrap" data-menu="ressources">
+        <div class="mBtn" role="button" tabindex="0" data-i18n="menu.resources">Ressources</div>
+        <div class="drop" role="menu" aria-label="Ressources" data-i18n-aria-label="menu.resources">
+          <button type="button" data-action="openVideoTutorials" data-i18n="menu.resources.video_tutorials">Tutoriels vidéo (Youtube)</button>
+          <button type="button" data-action="openPixsatgo" data-i18n="menu.resources.pixsatgo">PixSat Go (images satellite)</button>
+          <button type="button" data-action="openCopernicus" data-i18n="menu.resources.copernicus">Copernicus Browser (images satellite)</button>
+          <button type="button" data-action="openImgsat" data-i18n="menu.resources.imgsat">IMGSat (ressources pédagogiques)</button>
+          <button type="button" data-action="openGeoimage" data-i18n="menu.resources.geoimage">GeoImage (études de cas)</button>
+        </div>
+      </div>
+
+      <div class="menuWrap" data-menu="about">
+        <div class="mBtn" role="button" tabindex="0" data-i18n="menu.about">À propos</div>
+        <div class="drop" role="menu" aria-label="À propos" data-i18n-aria-label="menu.about">
+          <button type="button" data-action="panelAbout" data-edupixsat-text="version-year"></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="workspace">
+    <div id="dock" aria-label="Fenêtres réduites" data-i18n-aria-label="workspace.minimized"></div>
+  </main>
+
+  <!-- Modal (pour panneaux) -->
+  <div id="modalBackdrop" class="hidden" aria-hidden="true"></div>
+  <div id="modalPanel" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalHeader">
+      <div id="modalTitle" data-i18n="common.panel">Panneau</div>
+      <button id="modalClose" type="button" aria-label="Fermer" data-i18n-aria-label="common.close">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+
+  <!-- Panneaux (conservent les ID utilisés par le JS existant) -->
+  <div id="panels" class="hidden">
+    
+    <section id="panel-file">
+      <div class="row">
+        <input id="file" type="file" accept=".tif,.tiff" style="display:none;" /><input id="pixFile" type="file" accept=".pix,application/json" style="display:none;" />
+      </div>
+      <pre id="info">Aucune image chargée.</pre>
+    </section>
+
+    <section id="panel-webimage">
+      <div style="font-weight:800; font-size:14px; margin-bottom:6px;" data-i18n="web.title">Charger une image depuis le web</div>
+      <div class="muted" style="font-size:12px; line-height:1.4; margin-bottom:10px;">
+        Collez ici le lien direct vers un fichier <b>.tif</b> ou <b>.tiff</b> accessible en ligne.
+        Cela fonctionne particulièrement bien si l’image est hébergée sur votre propre serveur.
+      </div>
+      <div class="row" style="align-items:stretch;">
+        <input id="webImageUrl" type="url" placeholder="https://.../mon-image.tif" style="flex:1; min-width:240px;" spellcheck="false" autocapitalize="off" autocomplete="off" />
+        <button id="btnLoadWebImage" type="button" data-i18n="common.load">Charger</button>
+      </div>
+      <div class="muted" style="font-size:12px; line-height:1.35; margin-top:6px;">
+        Astuce : un lien relatif du type <code>./images/mon-image.tif</code> fonctionne aussi sur le même serveur.
+      </div>
+      <div id="webImageStatus" class="muted" style="font-size:12px; line-height:1.35; margin-top:10px;"></div>
+    </section>
+
+    <section id="panel-serverlist">
+      <div class="muted" style="font-size:12px; line-height:1.4; margin-bottom:12px;" data-i18n="server.image_help">
+        Cliquez sur un thème pour charger automatiquement l’image correspondante depuis le serveur.
+      </div>
+      <div id="serverImageList" class="stackBtns"></div>
+      
+    </section>
+
+    <section id="panel-cartolist">
+      <div class="muted" style="font-size:12px; line-height:1.4; margin-bottom:12px;" data-i18n="server.carto_help">
+        Cliquez sur un exemple pour ouvrir le croquis et le modifier.
+      </div>
+      <div id="serverCartoList" class="stackBtns"></div>
+    </section>
+
+    
+    <section id="panel-image">
+      <div class="row" style="margin-top:0;">
+        <span class="chip" title="Canal Rouge">
+          <span class="swatch" style="background:#ff3b30"></span>
+          R <select id="selR"></select>
+        </span>
+      </div>
+      <div class="row">
+        <span class="chip" title="Canal Vert">
+          <span class="swatch" style="background:#34c759"></span>
+          V <select id="selG"></select>
+        </span>
+      </div>
+      <div class="row">
+        <span class="chip" title="Canal Bleu">
+          <span class="swatch" style="background:#007aff"></span>
+          B <select id="selB"></select>
+        </span>
+      </div>
+
+      <div class="row">
+        <label>Rendu
+          <select id="stretch">
+            <option value="minmax" selected>Min/Max</option>
+            <option value="p2p98">Optimisé</option>
+            <option value="meanstd2">Moyenne ± 2σ</option>
+            <option value="meanstd3">Moyenne ± 3σ</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- éléments conservés pour le JS existant (mais masqués car redondants avec le menu) -->
+      <div class="keepForJs">
+        <button id="openRGB" type="button">Visualiser l’image satellite</button>
+        <button id="openGeo" type="button">Géolocaliser l’image</button>
+
+        <button id="openBand1" type="button">Voir bande 1</button>
+        <button id="openBand2" type="button">Voir bande 2</button>
+        <button id="openBand3" type="button">Voir bande 3</button>
+      </div>
+
+      <div class="row" style="margin-top:14px;">
+        <button id="btnApplyRGB" type="button" data-action="applyRGB" style="width:100%; font-weight:700;" data-i18n="common.validate">
+          Valider
+        </button>
+      </div>
+
+      <div class="muted" style="font-size:12px; line-height:1.35; margin-top:8px;">
+        Choisissez les bandes et le rendu, puis cliquez sur Valider pour afficher l’image satellite.
+      </div>
+    </section>
+
+
+    
+<section id="panel-about">
+  <div style="font-size:13px; line-height:1.45;">
+
+    <div style="font-weight:800; font-size:16px;">EduPixSat</div>
+    <div style="opacity:.8;" data-edupixsat-text="about-version"></div>
+
+    <div style="margin-top:10px;">© 2026 Gwenaël Régnier</div>
+    <div style="margin-top:4px;">Contact : edupixsat@grweb.fr</div>
+    
+    <div style="margin-top:10px;">
+      Application éducative conçue pour l’enseignement de la géographie dans le secondaire.
+    </div>
+
+    <div style="margin-top:10px;">
+      EduPixSat propose une première approche simplifiée du traitement et de l’interprétation des images satellite selon l’approche « Lire - Comparer - Cartographier ».
+    </div>
+
+    <div style="margin-top:10px;">
+      Conçue pour une utilisation sur PC et adaptée aux interfaces tactiles sur tablette et smartphone.
+    </div>
+    
+    <div style="margin-top:10px;">
+      L'application donne de très bons résultats avec les images Sentinel 2 et Landsat 8/9.
+    </div>
+
+   <div style="margin-top:10px;">
+  Licence : MIT<br>
+  Utilisation, modification et partage libres, à condition de conserver la mention de copyright et le texte de la licence.
+</div>
+  </div>
+</section>
+
+
+
+    <!-- Panneau "Analyse" sans dupliquer le module : on réutilise les boutons existants -->
+    <section id="panel-analyse">
+      <div style="font-weight:700; margin:2px 0 8px 0;">Signature spectrale</div>
+      <div class="row">
+        <button id="btnSpectral" type="button" style="width:100%;">Activer — Signature spectrale</button>
+      </div>
+      <div class="muted" style="margin-top:8px; font-size:12px; line-height:1.35;">
+        Quand c’est activé : un clic sur un pixel dans l’image RVB ouvre ou met à jour la fenêtre “Signature spectrale”. En classification, le choix d’un pixel n’ouvre plus cette fenêtre automatiquement.
+      </div>
+
+      <hr style="margin:14px 0; border:none; border-top:1px solid #222; opacity:.18;">
+
+      <div style="font-weight:700; margin:2px 0 8px 0;">Carte automatique</div>
+      <div class="row">
+        <button id="btnOpenClassify" type="button" style="width:100%;">Démarrer une classification</button>
+      </div>
+      <div class="muted" style="margin-top:8px; font-size:12px; line-height:1.35;">
+        Regrouper automatiquement les pixels qui se ressemblent à partir de pixels de référence (1 pixel par classe).
+      </div>
+
+      <hr style="margin:14px 0; border:none; border-top:1px solid #222; opacity:.18;">
+
+      <div style="font-weight:700; margin:2px 0 8px 0;">Croquis diachronique</div>
+      <div class="row">
+        <button type="button" data-action="openDiachronie" style="width:100%;">Ouvrir le module de croquis diachronique</button>
+      </div>
+      <div class="muted" style="margin-top:8px; font-size:12px; line-height:1.35;">
+        Comparer deux croquis .pix : d’abord une situation de référence ancienne, puis un croquis à comparer.
+      </div>
+
+      <div style="margin-top:18px; font-size:11px; opacity:.6; text-align:right;">
+        <span data-edupixsat-text="credit-short"></span>
+      </div>
+    </section>
+  </div>
+</div>
+
+
+<script>@@EDUPIXSAT_VERSION@@</script>
+
+<script src="./geotiff.js?v=2.1.3"></script>
+
+<script>@@EDUPIXSAT_CORE_TASKS@@@@EDUPIXSAT_UI_RUNTIME@@@@EDUPIXSAT_CORE_LIFECYCLE@@
+</script>
+
+<script>@@EDUPIXSAT_UI_MENU@@@@EDUPIXSAT_BOOTSTRAP_INPUTS@@@@EDUPIXSAT_DIACHRONY@@@@EDUPIXSAT_BOOTSTRAP_ACTIONS@@</script>
+
+</body>
+</html>

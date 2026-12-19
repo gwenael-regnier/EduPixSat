@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Si vous utilisez EduPixSat dans un travail, un cours ou une publication, merci de le citer ainsi."
+title: "EduPixSat — Du satellite au pixel"
+type: software
+version: "2.1.0"
+date-released: "2026-12-07"
+license: MIT
+url: "https://edupixsat.grweb.fr/"
+authors:
+  - family-names: "Régnier"
+    given-names: "Gwenaël"
+    email: "edupixsat@grweb.fr"
+abstract: >-
+  Application web éducative, autonome et sans installation, pour lire des images
+  satellite GeoTIFF, les classer et réaliser un croquis cartographique en classe
+  (légende, échelle, figurés, export PNG). Interface française et anglaise.
+keywords:
+  - télédétection
+  - images satellite
+  - enseignement de la géographie
+  - cartographie
+  - éducation
+  - remote sensing
+  - geography education

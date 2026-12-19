@@ -1,0 +1,157 @@
+{
+  "expectedSha256": "142aabf27e4b81dc8c59807711c057da5f2009de8d27f756a70cf236bc97d1c7",
+  "output": "dist/EduPixSat.html",
+  "template": "src/document.html",
+  "allowedRuntimeFiles": [
+    "geotiff.js",
+    "EduPixSat_img.jpg",
+    "EduPixSat-Logo.jpg"
+  ],
+  "parts": [
+    {
+      "token": "@@EDUPIXSAT_CONFIG@@",
+      "file": "src/config.js",
+      "trimFinalNewline": true
+    },
+    {
+      "token": "@@EDUPIXSAT_I18N_CORE@@",
+      "file": "src/i18n/core.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_I18N_FR@@",
+      "file": "src/i18n/fr.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_I18N_EN@@",
+      "file": "src/i18n/en.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_STYLES@@",
+      "file": "src/styles.css"
+    },
+    {
+      "token": "@@EDUPIXSAT_SPLASH@@",
+      "file": "src/splash.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_VERSION@@",
+      "file": "src/version.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_CORE_TASKS@@",
+      "file": "src/core/tasks.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_UI_RUNTIME@@",
+      "file": "src/ui/runtime.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_CORE_LIFECYCLE@@",
+      "file": "src/core/lifecycle.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_CARTO_OVERLAY@@",
+      "file": "src/carto/overlay.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_EXPORT_COMMON@@",
+      "file": "src/export/common.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_COMPARE@@",
+      "file": "src/compare.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_IMAGE_STATE@@",
+      "file": "src/image/state.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_CARTO_SESSION@@",
+      "file": "src/carto/session.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_IMAGE_LOADING@@",
+      "file": "src/image/loading.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_IMAGE_RENDER@@",
+      "file": "src/image/render.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_IMAGE_SPECTRAL@@",
+      "file": "src/image/spectral.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_IMAGE_WEB_LOADER@@",
+      "file": "src/image/web-loader.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_IMAGE_WEB_UI@@",
+      "file": "src/image/web-ui.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_CLASSIFICATION_UI@@",
+      "file": "src/classification/ui.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_CLASSIFICATION_KMEANS@@",
+      "file": "src/classification/kmeans.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_CLASSIFICATION_GUIDED@@",
+      "file": "src/classification/guided.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_CARTO_STATE@@",
+      "file": "src/carto/state.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_CARTO_CORE@@",
+      "file": "src/carto/core.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_CORRECTION_STATE@@",
+      "file": "src/correction/state.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_IMAGE_VIEWER@@",
+      "file": "src/image/viewer.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_GEOLOCATION@@",
+      "file": "src/geolocation/index.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_PIX@@",
+      "file": "src/pix.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_EXPORT_CARTO@@",
+      "file": "src/export/carto-png.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_CARTO_EDITOR@@",
+      "file": "src/carto/editor.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_UI_MENU@@",
+      "file": "src/ui/menu.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_BOOTSTRAP_INPUTS@@",
+      "file": "src/bootstrap/inputs.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_DIACHRONY@@",
+      "file": "src/diachrony/index.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_BOOTSTRAP_ACTIONS@@",
+      "file": "src/bootstrap/actions.js"
+    },
+    {
+      "token": "@@EDUPIXSAT_CORRECTION_MANUAL@@",
+      "file": "src/correction/manual.js"
+    }
+  ]
+}

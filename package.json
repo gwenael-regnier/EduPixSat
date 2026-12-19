@@ -1,0 +1,16 @@
+{
+  "name": "edupixsat",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Application web éducative de lecture et de cartographie d’images satellite (EduPixSat)",
+  "author": "Gwenaël Régnier <edupixsat@grweb.fr>",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:site": "node build.mjs --examples",
+    "check": "node build.mjs --check",
+    "test": "node tools/test-i18n.mjs && node tools/test-carto-pix.mjs && node tools/test-correction-polygon.mjs && node tools/test-polygon-2.1.mjs && node tools/test-security.mjs",
+    "audit:i18n": "node tools/audit-i18n.mjs"
+  }
+}

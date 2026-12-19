@@ -1,0 +1,1135 @@
+
+    html, body { margin:0; font-family: system-ui, sans-serif; overflow-x:hidden; }
+
+    #app { display:flex; flex-direction:column; height:100vh; }
+    /* Menubar */
+    #menubar{ height:44px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 10px; background:#f6f7f9; border-bottom:1px solid #e5e5e5; }
+    #menubar .brand{ display:flex; align-items:center; gap:10px; min-width:0; }
+    #menubar .brand .t{ line-height:1.05; min-width:0; }
+    #menubar .brand .t .name{ font-weight:800; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #menubar .brand .t .tag{ font-size:12px; opacity:.75; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #menubar .menus{ display:flex; align-items:center; gap:8px; }
+    .mBtn{ border:1px solid #111; border-radius:8px; background:#fff; padding:6px 10px; font-size:13px; cursor:pointer; user-select:none; }
+    .mBtn:active{ transform: translateY(1px); }
+
+    /* Menu verrouillé (Analyse indisponible tant qu'aucune image RVB n'est ouverte) */
+    .menuWrap.locked > .mBtn{
+      opacity: .45;
+      cursor: not-allowed;
+    }
+    .menuWrap.locked .drop button{
+      opacity: .55;
+      cursor: not-allowed;
+    }
+    /* Indisponible mais cliquable : permet d’afficher une aide explicative. */
+    .menuWrap.is-unavailable > .mBtn,
+    .drop button.is-unavailable{
+      opacity:.45;
+      cursor:not-allowed;
+    }
+    .menuWrap{ position:relative; }
+    .drop{ position:absolute; top: calc(100% + 6px); left:0; min-width: 240px; background:#fff; border:1px solid #111; border-radius:10px; box-shadow:0 18px 45px rgba(0,0,0,.20); padding:6px; display:none; z-index: 9999999; }
+
+    /* Empêche le menu de déborder à droite (sinon barre de scroll horizontale) */
+    .menuWrap[data-menu="analyse"] .drop,
+    .menuWrap[data-menu="ressources"] .drop,
+    .menuWrap[data-menu="about"] .drop{
+      right:0;
+      left:auto;
+    }
+    .drop button{ width:100%; text-align:left; border:0; background:transparent; padding:8px 10px; border-radius:8px; cursor:pointer; font-size:13px; }
+    .drop button:hover{ background:#f3f4f6; }
+    .drop .sep{ height:1px; background:#e5e5e5; margin:6px 4px; }
+    .menuWrap.open .drop{ display:block; }
+    #workspace{ flex:1; position: relative; background: #f3f4f6; overflow: hidden; }
+    /* Modal */
+    .hidden{ display:none !important; }
+    #modalBackdrop{ position:fixed; inset:0; background:rgba(0,0,0,.28); z-index: 10000001; }
+    #modalPanel{ position:fixed; left:50%; top:52%; transform:translate(-50%,-50%); width:min(720px, calc(100vw - 24px)); max-height: calc(100vh - 90px); background:#fff; border:1px solid #111; border-radius:12px; overflow:hidden; z-index: 10000002; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+    #modalPanel.modal-rvb{ width:min(460px, calc(100vw - 24px)); }
+    #modalHeader{ height:40px; display:flex; align-items:center; justify-content:space-between; padding:0 10px; background:#e9ecef; border-bottom:1px solid #111; }
+    #modalTitle{ font-weight:700; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #modalClose{ width:30px; height:26px; border:1px solid #111; border-radius:8px; background:#fff; cursor:pointer; }
+    #modalBody{ padding:12px; overflow:auto; max-height: calc(100vh - 160px); }
+    /* Mobile tweaks */
+    @media (max-width: 720px){
+      #menubar{ height:48px; }
+      .mBtn{ padding:7px 9px; font-size:12.5px; }
+      .drop{ min-width: 210px; }
+    }
+
+    #left, #right { padding:12px; background:#fafafa; overflow:auto; }
+    #left { border-right:1px solid #e5e5e5; }
+    #right { border-left:1px solid #e5e5e5; }
+
+    /* Dock (barre des tâches) */
+    #dock{
+      position:absolute;
+      left:0; right:0; bottom:0;
+      height: 32px;
+      border-top: 1px solid #cfcfcf;
+      background:#e9ecef;
+      display:flex;
+      gap:6px;
+      align-items:center;
+      padding: 4px;
+      overflow-x:auto;
+      z-index: 999999;
+    }
+    .dockItem{
+      max-width: 260px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border:1px solid #111;
+      border-radius: 6px;
+      background:#fff;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor:pointer;
+      user-select:none;
+    }
+    .dockItem:hover{ background:#f7f7f7; }
+
+    h2 { margin:0 0 10px 0; font-size: 16px; }
+    .row { display:flex; gap:8px; align-items:center; flex-wrap: wrap; margin: 8px 0; }
+    select, input, button { padding: 6px; }
+    button { cursor:pointer; }
+
+    .chip {
+      display:inline-flex; align-items:center; gap:6px;
+      padding: 2px 8px; border:1px solid #ddd; border-radius: 999px;
+      background:#fff;
+    }
+    .swatch { width:14px; height:14px; border-radius:3px; border:1px solid rgba(0,0,0,.2); }
+
+    pre {
+      background:#fff;
+      padding:10px;
+      border:1px solid #eee;
+      border-radius:10px;
+      white-space:pre-wrap;
+    }
+
+    .stackBtns { display:flex; flex-direction:column; gap:8px; }
+    .stackBtns button { width:100%; }
+    .muted { color:#555; font-size: 13px; line-height:1.35; }
+
+    /* Éléments conservés pour le JS (mais masqués dans l'UI) */
+    .keepForJs{ display:none; }
+
+    /* Console / log */
+    .log{
+      background:#0f172a; color:#e2e8f0;
+      border-radius:14px; padding:12px;
+      font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size:12px; line-height:1.35; white-space:pre-wrap;
+      overflow:auto;
+    }
+    code{ background:#f1f5f9; padding:1px 6px; border-radius:8px; }
+
+
+    /* Mobile-first : menu compact sous 720px */
+    #hamburger{ display:none; }
+    @media (max-width: 720px){
+      #hamburger{ display:inline-flex; align-items:center; justify-content:center; width:40px; padding:6px 0; }
+      #menubar .menus{ display:none; position:fixed; left:10px; right:10px; top:56px; background:#fff; border:1px solid #111; border-radius:12px; padding:8px; box-shadow:0 20px 60px rgba(0,0,0,.25); z-index: 10000003; flex-direction:column; gap:8px; max-height: calc(100vh - 80px); overflow:auto; }
+      body.menuOpen #menubar .menus{ display:flex; }
+      #menubar .menuWrap{ width:100%; }
+      .mBtn{ width:100%; justify-content:flex-start; }
+      .drop{ position:static; display:none; min-width:unset; box-shadow:none; border:1px solid #e5e5e5; margin-top:6px; }
+      .menuWrap.open .drop{ display:block; }
+      #menubar .brand .t .tag{ display:none; }
+    }
+
+	
+	
+	
+	
+
+
+    /* Fenêtres flottantes */
+    .win{
+      position:absolute;
+      width:520px;
+      height:360px;
+      min-width:240px;
+      min-height:180px;
+      border:1px solid #111;
+      border-radius: 6px;
+      overflow:hidden;
+      background:#fff;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .win.active{ outline: 2px solid rgba(0,120,215,.35); }
+
+    .titlebar{
+      height: 32px;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      padding: 0 6px;
+      background: #e9ecef;
+      border-bottom: 1px solid #111;
+      cursor: move;
+      user-select:none;
+      color:#111;
+      font-size: 13px;
+    }
+    .titleLeft{ display:flex; align-items:center; gap:6px; min-width: 0; }
+    .titleText{
+      max-width: 360px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .iconBtn{
+      width: 26px;
+      height: 22px;
+      padding: 0;
+      font-size: 12px;
+      border-radius: 4px;
+      border:1px solid #111;
+      background:#fff;
+      color:#111;
+      cursor:pointer;
+      line-height: 20px;
+    }
+    .iconBtn:hover{ background:#f1f1f1; }
+    .iconBtn.hiddenFit{ display:none; }
+    button:focus-visible, .mBtn:focus-visible, .iconBtn:focus-visible{ outline:3px solid rgba(0,120,215,.35); outline-offset:2px; }
+
+    .btns{ display:flex; gap:6px; }
+    .btns button{
+      width: 30px;
+      height: 22px;
+      padding: 0;
+      font-size: 13px;
+      border-radius: 4px;
+      border:1px solid #111;
+      background:#fff;
+      color:#111;
+      cursor:pointer;
+      line-height: 20px;
+    }
+    .btns button:hover{ background:#f1f1f1; }
+    .btns button.close:hover{ background:#ffdddd; }
+
+    .content{ width:100%; height: calc(100% - 38px); position: relative; }
+    .content canvas{ width:100%; height:100%; display:block; background:#000; }
+
+    /* Resize handles (8 zones) */
+    .handle{ position:absolute; z-index: 5; }
+    .h-n{ top:-4px; left:10px; right:10px; height:8px; cursor: ns-resize; }
+    .h-s{ bottom:-4px; left:10px; right:10px; height:8px; cursor: ns-resize; }
+    .h-e{ top:10px; bottom:10px; right:-4px; width:8px; cursor: ew-resize; }
+    .h-w{ top:10px; bottom:10px; left:-4px; width:8px; cursor: ew-resize; }
+    .h-ne{ top:-4px; right:-4px; width:10px; height:10px; cursor: nesw-resize; }
+    .h-nw{ top:-4px; left:-4px; width:10px; height:10px; cursor: nwse-resize; }
+    .h-se{ bottom:-4px; right:-4px; width:10px; height:10px; cursor: nwse-resize; }
+    .h-sw{ bottom:-4px; left:-4px; width:10px; height:10px; cursor: nesw-resize; }
+
+    /* Sur écrans tactiles : zones de resize plus faciles à attraper */
+    @media (pointer: coarse), (any-pointer: coarse){
+      .h-n{ top:-10px; height:20px; }
+      .h-s{ bottom:-10px; height:20px; }
+      .h-e{ right:-10px; width:20px; }
+      .h-w{ left:-10px; width:20px; }
+      .h-ne,.h-nw,.h-se,.h-sw{ width:22px; height:22px; }
+      .h-ne{ top:-10px; right:-10px; }
+      .h-nw{ top:-10px; left:-10px; }
+      .h-se{ bottom:-10px; right:-10px; }
+      .h-sw{ bottom:-10px; left:-10px; }
+    }
+
+  
+    /* Splash screen (écran d'ouverture) */
+    body.hasSplash #app{ display:none; }
+    #splash{
+      position:fixed;
+      inset:0;
+      background:#ffffff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index: 10000000;
+      cursor:pointer;
+      padding: 24px;
+    }
+    #splash .wrap{
+      text-align:center;
+      width: min(720px, 100%);
+    }
+    #splash img.hero{
+      width:100%;
+      max-width:520px;
+      height:auto;
+      display:block;
+      margin:0 auto;
+      border-radius:18px;
+      box-shadow:0 18px 45px rgba(0,0,0,.20);
+    }
+    #splash .credit{
+      margin-top:18px;
+      font-size:13px;
+      font-weight:500;
+      color:#111;
+      opacity:.75;
+      user-select:none;
+    }
+    #splash .hint{
+      margin-top:8px;
+      font-size:12px;
+      color:#111;
+      opacity:.55;
+      user-select:none;
+    }
+
+  
+    /* --- Mobile/tablette: gestes tactiles (drag/pinch) --- */
+    .titlebar, .handle, .content canvas{
+      touch-action: none; /* gestures app (drag/pinch) */
+    }
+    /* HTML windows need internal scroll on mobile */
+    .contentHost{
+      touch-action: pan-y;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .win, .titlebar, .handle{
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+
+
+    /* Indicateur de traitement pour fichiers lourds */
+    #busyOverlay{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background:rgba(255,255,255,.72);
+      backdrop-filter: blur(2px);
+      z-index:10000020;
+      padding:24px;
+    }
+    #busyOverlay.show{ display:flex; }
+    #busyOverlay .box{
+      min-width:min(420px, calc(100vw - 40px));
+      max-width:520px;
+      background:#fff;
+      border:1px solid #111;
+      border-radius:14px;
+      box-shadow:0 20px 60px rgba(0,0,0,.25);
+      padding:18px 20px;
+      text-align:center;
+    }
+    #busyOverlay .msg{
+      font-size:16px;
+      font-weight:700;
+      color:#111;
+      margin-bottom:10px;
+    }
+    #busyOverlay .sub{
+      font-size:13px;
+      color:#555;
+      line-height:1.35;
+    }
+    #busyOverlayProgressWrap{
+      display:none;
+      margin-top:14px;
+    }
+    #busyOverlayProgressTrack{
+      width:100%;
+      height:12px;
+      overflow:hidden;
+      border:1px solid #111;
+      border-radius:999px;
+      background:#eef2f7;
+    }
+    #busyOverlayProgressBar{
+      width:0%;
+      height:100%;
+      border-radius:999px;
+      background:#111;
+      transition:width .18s ease;
+    }
+    #busyOverlayProgressWrap.indeterminate #busyOverlayProgressBar{
+      width:38%;
+      animation:busyProgressIndeterminate 1.15s ease-in-out infinite;
+    }
+    #busyOverlayProgressText{
+      margin-top:7px;
+      font-size:12px;
+      color:#444;
+      font-variant-numeric:tabular-nums;
+    }
+    #busyOverlayActions{
+      display:none;
+      margin-top:14px;
+      justify-content:center;
+    }
+    #busyOverlayCancel{
+      min-width:110px;
+      padding:8px 16px;
+      border:1px solid #111;
+      border-radius:9px;
+      background:#fff;
+      color:#111;
+      font:inherit;
+      font-size:13px;
+      font-weight:600;
+      cursor:pointer;
+    }
+    #busyOverlayCancel:hover{ background:#f3f4f6; }
+    #busyOverlayCancel:focus-visible{ outline:3px solid rgba(37,99,235,.28); outline-offset:2px; }
+    #busyOverlayCancel:disabled{ opacity:.55; cursor:default; }
+    @keyframes busyProgressIndeterminate{
+      0%{ transform:translateX(-110%); }
+      100%{ transform:translateX(270%); }
+    }
+
+    /* La visualisation utilise le même indicateur central que les autres traitements. */
+
+
+/* ============================================================
+   EduPixSat v1.4 — couche visuelle "look propre"
+   Objectif : moderniser l'interface sans modifier la logique JS.
+   ============================================================ */
+:root{
+  --eps-bg:#eef2f7;
+  --eps-surface:#ffffff;
+  --eps-surface-soft:#f8fafc;
+  --eps-border:#d6dde8;
+  --eps-border-strong:#b8c2d2;
+  --eps-text:#111827;
+  --eps-muted:#64748b;
+  --eps-accent:#2563eb;
+  --eps-accent-soft:#dbeafe;
+  --eps-danger:#dc2626;
+  --eps-shadow:0 18px 45px rgba(15,23,42,.18);
+  --eps-shadow-soft:0 8px 24px rgba(15,23,42,.12);
+  --eps-radius:14px;
+  --eps-radius-sm:10px;
+  --eps-focus:0 0 0 3px rgba(37,99,235,.20);
+}
+
+html, body{
+  color:var(--eps-text);
+  background:var(--eps-bg);
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#app{
+  background:var(--eps-bg);
+}
+
+/* Barre principale */
+#menubar{
+  height:52px;
+  padding:0 14px;
+  gap:14px;
+  background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);
+  border-bottom:1px solid var(--eps-border);
+  box-shadow:0 1px 0 rgba(255,255,255,.85), 0 8px 26px rgba(15,23,42,.06);
+  z-index:1000000;
+}
+
+#menubar .brand img{
+  width:34px !important;
+  height:34px !important;
+  border-radius:10px !important;
+  box-shadow:0 2px 8px rgba(15,23,42,.12);
+}
+
+#menubar .brand .t .name{
+  font-size:16px;
+  letter-spacing:.1px;
+}
+
+#menubar .brand .t .tag{
+  color:var(--eps-muted);
+  opacity:1;
+}
+
+/* Menus */
+#menubar .menus{
+  gap:6px;
+}
+
+.mBtn{
+  border:1px solid transparent;
+  border-radius:999px;
+  background:transparent;
+  color:var(--eps-text);
+  padding:8px 12px;
+  font-size:13px;
+  font-weight:650;
+  line-height:1;
+  transition:background .14s ease, border-color .14s ease, box-shadow .14s ease, transform .06s ease;
+}
+
+.mBtn:hover{
+  background:#eef2ff;
+  border-color:#dbe4ff;
+}
+
+.menuWrap.open > .mBtn{
+  background:var(--eps-accent-soft);
+  border-color:#bfdbfe;
+  color:#1d4ed8;
+}
+
+.menuWrap.locked > .mBtn{
+  opacity:.42;
+}
+
+.drop{
+  top:calc(100% + 8px);
+  min-width:260px;
+  padding:8px;
+  background:rgba(255,255,255,.98);
+  border:1px solid var(--eps-border);
+  border-radius:14px;
+  box-shadow:var(--eps-shadow);
+  backdrop-filter:blur(8px);
+}
+
+.drop button{
+  padding:10px 11px;
+  border-radius:10px;
+  color:var(--eps-text);
+  font-weight:520;
+}
+
+.drop button:hover{
+  background:#eff6ff;
+  color:#1d4ed8;
+}
+
+.drop .sep{
+  background:var(--eps-border);
+  margin:7px 6px;
+}
+
+/* v1.7.3 — hiérarchie visuelle des fonctions avancées du menu Analyse */
+.drop .menu-section-label{
+  padding:4px 11px 3px;
+  color:var(--eps-muted);
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  user-select:none;
+}
+
+/* Espace de travail */
+#workspace{
+  background:
+    radial-gradient(circle at top left, rgba(37,99,235,.08), transparent 34%),
+    linear-gradient(135deg,#eef2f7 0%,#e8edf5 100%);
+}
+
+/* Fenêtres flottantes */
+.win{
+  border:1px solid var(--eps-border-strong);
+  border-radius:18px;
+  background:var(--eps-surface);
+  box-shadow:var(--eps-shadow);
+  overflow:hidden;
+}
+
+.win.active{
+  outline:none;
+  border-color:#93c5fd;
+  box-shadow:0 0 0 3px rgba(37,99,235,.18), var(--eps-shadow);
+}
+
+.win.active > .titlebar{
+  background:linear-gradient(180deg,#eaf3ff 0%,#dbeafe 100%);
+  border-bottom-color:#93c5fd;
+}
+
+.titlebar{
+  height:38px;
+  padding:0 10px 0 12px;
+  background:linear-gradient(180deg,#f8fafc 0%,#eef2f7 100%);
+  border-bottom:1px solid var(--eps-border);
+  color:var(--eps-text);
+  font-size:13px;
+  font-weight:650;
+}
+
+.titleText{
+  max-width:430px;
+}
+
+.btns{
+  gap:5px;
+}
+
+.btns button,
+.iconBtn,
+#modalClose{
+  border:1px solid var(--eps-border-strong);
+  border-radius:8px;
+  background:#fff;
+  color:#334155;
+  box-shadow:0 1px 2px rgba(15,23,42,.06);
+  transition:background .14s ease, border-color .14s ease, transform .06s ease;
+}
+
+.btns button:hover,
+.iconBtn:hover,
+#modalClose:hover{
+  background:#f1f5f9;
+  border-color:#94a3b8;
+}
+
+.btns button.close:hover,
+#modalClose:hover{
+  background:#fee2e2;
+  border-color:#fecaca;
+  color:#991b1b;
+}
+
+.content{
+  background:#fff;
+}
+
+/* Dock */
+#dock{
+  height:38px;
+  padding:6px 8px;
+  gap:8px;
+  background:rgba(248,250,252,.94);
+  border-top:1px solid var(--eps-border);
+  box-shadow:0 -8px 24px rgba(15,23,42,.08);
+  backdrop-filter:blur(8px);
+}
+
+.dockItem{
+  border:1px solid var(--eps-border-strong);
+  border-radius:999px;
+  background:#fff;
+  padding:7px 12px;
+  font-size:12px;
+  font-weight:600;
+  color:#334155;
+  box-shadow:0 2px 8px rgba(15,23,42,.08);
+}
+
+.dockItem:hover{
+  background:#eff6ff;
+  border-color:#bfdbfe;
+  color:#1d4ed8;
+}
+
+/* Modales */
+#modalBackdrop{
+  background:rgba(15,23,42,.38);
+  backdrop-filter:blur(2px);
+}
+
+#modalPanel{
+  border:1px solid var(--eps-border-strong);
+  border-radius:18px;
+  box-shadow:var(--eps-shadow);
+}
+
+#modalHeader{
+  height:46px;
+  padding:0 14px;
+  background:linear-gradient(180deg,#f8fafc 0%,#eef2f7 100%);
+  border-bottom:1px solid var(--eps-border);
+}
+
+#modalTitle{
+  font-size:14px;
+  font-weight:800;
+}
+
+/* Contrôles génériques */
+button,
+select,
+input{
+  font:inherit;
+  border-radius:10px;
+}
+
+button{
+  border:1px solid var(--eps-border-strong);
+  background:#fff;
+  color:var(--eps-text);
+  font-weight:600;
+  transition:background .14s ease, border-color .14s ease, color .14s ease, transform .06s ease, box-shadow .14s ease;
+}
+
+button:hover{
+  background:#f8fafc;
+  border-color:#94a3b8;
+}
+
+button:active,
+.mBtn:active{
+  transform:translateY(1px);
+}
+
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+select,
+input{
+  border:1px solid var(--eps-border-strong);
+  background:#fff;
+  color:var(--eps-text);
+}
+
+select:focus,
+input:focus,
+button:focus-visible,
+.mBtn:focus-visible,
+.iconBtn:focus-visible{
+  outline:none;
+  box-shadow:var(--eps-focus);
+  border-color:#60a5fa;
+}
+
+.chip{
+  padding:5px 10px;
+  border:1px solid var(--eps-border);
+  background:#fff;
+  border-radius:999px;
+  box-shadow:0 1px 3px rgba(15,23,42,.05);
+}
+
+.swatch{
+  border-radius:5px;
+}
+
+pre{
+  background:#f8fafc;
+  border:1px solid var(--eps-border);
+  border-radius:14px;
+}
+
+.muted{
+  color:var(--eps-muted);
+}
+
+.log{
+  border:1px solid #1e293b;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* Splash */
+#splash{
+  background:
+    radial-gradient(circle at top, rgba(37,99,235,.10), transparent 42%),
+    #ffffff;
+}
+
+#splash img.hero{
+  border-radius:24px;
+  box-shadow:0 24px 70px rgba(15,23,42,.24);
+}
+
+#splash .credit{
+  color:#334155;
+  opacity:1;
+  font-weight:650;
+}
+
+/* Overlay traitement */
+#busyOverlay{
+  background:rgba(248,250,252,.74);
+}
+
+#busyOverlay .box{
+  border:1px solid var(--eps-border-strong);
+  border-radius:18px;
+  box-shadow:var(--eps-shadow);
+}
+
+#busyOverlay .msg{
+  color:var(--eps-text);
+}
+
+
+/* Détails v1.3.1 : boutons de fenêtre dessinés en CSS
+   évite les symboles mal centrés selon les polices/navigateurs. */
+.btns button,
+.iconBtn,
+#modalClose{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:30px;
+  height:24px;
+  padding:0;
+  line-height:1;
+  font-size:0;
+  overflow:hidden;
+}
+
+.btns button::before,
+.btns button::after,
+.iconBtn::before,
+.iconBtn::after,
+#modalClose::before,
+#modalClose::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+
+/* Fermer : deux traits parfaitement centrés */
+.btns button.close::before,
+#modalClose::before{
+  width:14px;
+  height:2px;
+  border-radius:999px;
+  background:currentColor;
+  transform:translate(-50%,-50%) rotate(45deg);
+}
+.btns button.close::after,
+#modalClose::after{
+  width:14px;
+  height:2px;
+  border-radius:999px;
+  background:currentColor;
+  transform:translate(-50%,-50%) rotate(-45deg);
+}
+
+/* Réduire */
+.btns button.min::before{
+  width:13px;
+  height:2px;
+  border-radius:999px;
+  background:currentColor;
+  transform:translate(-50%, calc(-50% + 4px));
+}
+
+/* Agrandir */
+.btns button.max::before{
+  width:12px;
+  height:10px;
+  border:2px solid currentColor;
+  border-radius:3px;
+  background:transparent;
+  box-sizing:border-box;
+}
+
+/* Ajuster à la fenêtre */
+.iconBtn::before{
+  width:12px;
+  height:12px;
+  border:2px solid currentColor;
+  border-radius:4px;
+  background:transparent;
+  box-sizing:border-box;
+}
+.iconBtn::after{
+  width:6px;
+  height:6px;
+  border-top:2px solid currentColor;
+  border-right:2px solid currentColor;
+  transform:translate(-50%,-50%) rotate(45deg);
+  opacity:.9;
+}
+
+
+/* v1.5.0 — Icône Windows-like quand la fenêtre est maximisée :
+   deux rectangles superposés = restaurer.
+   La logique JS existait déjà, mais le dessin CSS restait un simple rectangle. */
+.win.maximized .btns button.max::before{
+  width:11px;
+  height:9px;
+  border:2px solid currentColor;
+  border-radius:3px;
+  background:#fff;
+  box-sizing:border-box;
+  transform:translate(calc(-50% - 2px), calc(-50% + 2px));
+  z-index:2;
+}
+.win.maximized .btns button.max::after{
+  width:11px;
+  height:9px;
+  border:2px solid currentColor;
+  border-radius:3px;
+  background:transparent;
+  box-sizing:border-box;
+  transform:translate(calc(-50% + 2px), calc(-50% - 2px));
+  z-index:1;
+}
+
+/* Mobile */
+@media (max-width:720px){
+  #menubar{
+    height:54px;
+  }
+  #hamburger{
+    width:42px;
+    border-radius:12px;
+    background:#fff;
+    border:1px solid var(--eps-border-strong);
+  }
+  #menubar .menus{
+    top:62px;
+    border:1px solid var(--eps-border-strong);
+    border-radius:18px;
+    box-shadow:var(--eps-shadow);
+  }
+  .mBtn{
+    border-radius:12px;
+    padding:10px 12px;
+  }
+  .drop{
+    border-color:var(--eps-border);
+    border-radius:12px;
+  }
+}
+
+
+
+/* ============================================================
+   EduPixSat v1.4 — ergonomie des fenêtres
+   Ajustements prudents : dock discret, resize lisible, maximisation respirante.
+   ============================================================ */
+#dock{
+  display:none;
+}
+#dock.hasItems{
+  display:flex;
+}
+.win.maximized{
+  border-color:#93c5fd;
+  box-shadow:0 0 0 3px rgba(37,99,235,.14), var(--eps-shadow-soft);
+}
+/* Petit repère visuel : on comprend qu'une fenêtre est redimensionnable sans surcharger l'interface. */
+.handle.h-se::after{
+  content:"";
+  position:absolute;
+  right:5px;
+  bottom:5px;
+  width:14px;
+  height:14px;
+  border-right:2px solid rgba(100,116,139,.55);
+  border-bottom:2px solid rgba(100,116,139,.55);
+  border-radius:0 0 4px 0;
+  pointer-events:none;
+}
+.win.maximized .handle.h-se::after{
+  display:none;
+}
+@media (pointer: coarse), (any-pointer: coarse){
+  .handle.h-se::after{
+    right:8px;
+    bottom:8px;
+    width:18px;
+    height:18px;
+  }
+}
+
+
+/* ============================================================
+   EduPixSat v1.6.4 — correction resize manuel
+   Les zones cliquables sont désormais alignées avec les repères visibles.
+   Avant : certaines poignées étaient partiellement hors de la fenêtre et
+   le coin visible dépassait la vraie zone de capture.
+   ============================================================ */
+.handle{
+  z-index:30;
+}
+.win:not(.maximized) .h-n{ top:0; left:14px; right:14px; height:9px; }
+.win:not(.maximized) .h-s{ bottom:0; left:14px; right:14px; height:10px; }
+.win:not(.maximized) .h-e{ top:14px; bottom:14px; right:0; width:10px; }
+.win:not(.maximized) .h-w{ top:14px; bottom:14px; left:0; width:10px; }
+.win:not(.maximized) .h-ne{ top:0; right:0; width:20px; height:20px; }
+.win:not(.maximized) .h-nw{ top:0; left:0; width:20px; height:20px; }
+.win:not(.maximized) .h-se{ bottom:0; right:0; width:24px; height:24px; }
+.win:not(.maximized) .h-sw{ bottom:0; left:0; width:20px; height:20px; }
+.handle.h-se::after{
+  right:6px;
+  bottom:6px;
+  width:13px;
+  height:13px;
+}
+.win.maximized .handle{
+  pointer-events:none;
+}
+@media (pointer: coarse), (any-pointer: coarse){
+  .win:not(.maximized) .h-n{ top:0; height:18px; }
+  .win:not(.maximized) .h-s{ bottom:0; height:20px; }
+  .win:not(.maximized) .h-e{ right:0; width:20px; }
+  .win:not(.maximized) .h-w{ left:0; width:20px; }
+  .win:not(.maximized) .h-ne,
+  .win:not(.maximized) .h-nw,
+  .win:not(.maximized) .h-sw{ width:28px; height:28px; }
+  .win:not(.maximized) .h-se{ width:34px; height:34px; }
+  .handle.h-se::after{
+    right:9px;
+    bottom:9px;
+    width:18px;
+    height:18px;
+  }
+}
+
+
+/* ============================================================
+   EduPixSat v1.6.4 — ergonomie guidée du module Croquis
+   Interface simplifiée pour élèves et utilisateurs débutants.
+   La logique de classification et le format .pix sont inchangés.
+   ============================================================ */
+.carto-guide{display:flex;flex-direction:column;gap:12px;padding:12px;font-size:13px;background:#f3f6fa;min-height:100%;box-sizing:border-box}
+.carto-intro{padding:12px 14px;border:1px solid #bfdbfe;border-radius:14px;background:linear-gradient(135deg,#eff6ff,#fff);color:#1e3a5f;line-height:1.45}
+.carto-intro strong{display:block;font-size:14px;color:#1d4ed8;margin-bottom:3px}
+.carto-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.carto-step{padding:8px 6px;border:1px solid #d7dfeb;border-radius:11px;background:#fff;text-align:center;font-size:11px;font-weight:700;color:#475569}
+.carto-step span{display:flex;width:23px;height:23px;margin:0 auto 5px;border-radius:50%;align-items:center;justify-content:center;background:#dbeafe;color:#1d4ed8;font-size:12px}
+.carto-card{border:1px solid #d7dfeb;border-radius:14px;background:#fff;padding:12px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.carto-card-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:9px}
+.carto-card-title h3{font-size:14px;margin:0;color:#172033}
+.carto-card-title p{font-size:11.5px;line-height:1.35;color:#64748b;margin:3px 0 0}
+.carto-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 10px}
+.carto-tool{min-height:54px;text-align:left;padding:9px 10px!important;border-radius:11px!important;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px}
+.carto-tool b{font-size:12.5px}.carto-tool small{font-size:10.5px;font-weight:500;color:#64748b;line-height:1.25}
+.carto-primary{background:#2563eb!important;color:#fff!important;border-color:#2563eb!important}.carto-primary:hover{background:#1d4ed8!important}
+.carto-footer{position:sticky;bottom:0;z-index:4;border:1px solid #d7dfeb;border-radius:14px;background:rgba(255,255,255,.96);padding:10px 12px;box-shadow:0 -8px 24px rgba(15,23,42,.08);backdrop-filter:blur(8px)}
+.carto-footer-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.carto-list-empty{padding:10px;border:1px dashed #cbd5e1;border-radius:10px;color:#64748b;background:#f8fafc;font-size:12px;text-align:center}
+.carto-help{font-size:11.5px;line-height:1.4;color:#64748b;margin-top:9px}
+.carto-advanced{margin-top:8px;border-top:1px solid #e5e7eb;padding-top:8px}
+.carto-advanced summary{cursor:pointer;font-weight:700;color:#475569;font-size:12px}
+.carto-shape-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.carto-shape-btn{padding:7px 3px!important;min-height:52px;border-radius:10px!important;font-size:11px!important;text-align:center}
+.carto-shape-btn.active{background:#dbeafe!important;border-color:#60a5fa!important;color:#1d4ed8!important;box-shadow:0 0 0 2px rgba(37,99,235,.12)}
+.carto-size-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:7px}
+.carto-size-presets button{font-size:11px;padding:7px 4px}
+.carto-dialog-preview{display:flex;align-items:center;justify-content:center;min-height:76px;border:1px dashed #cbd5e1;border-radius:12px;background:#f8fafc}
+@media(max-width:720px){.carto-guide{padding:9px;gap:9px}.carto-steps{grid-template-columns:repeat(2,1fr)}.carto-tools{grid-template-columns:1fr}.carto-card{padding:10px}.carto-footer-actions button{flex:1;min-width:110px}.carto-shape-grid{grid-template-columns:repeat(3,1fr)}}
+
+
+/* ============================================================
+   EduPixSat v1.6.4 — harmonisation des sous-modules cartographiques
+   Ajustements visuels uniquement : moteur de rendu et format .pix inchangés.
+   ============================================================ */
+.carto-form-section{display:flex;flex-direction:column;gap:7px}
+.carto-form-label{font-weight:750;font-size:13px;color:#172033}
+.carto-form-grid{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;align-items:start}
+.carto-control-card{border:1px solid #d7dfeb;border-radius:12px;background:#f8fafc;padding:10px}
+.carto-shape-btn{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:66px!important;padding:7px 4px!important}
+.carto-shape-icon{display:flex;align-items:center;justify-content:center;width:24px;height:24px;font-size:20px;line-height:1;font-family:Arial,sans-serif}
+.carto-shape-label{font-size:11px;line-height:1.1;font-weight:700}
+.carto-size-presets button{min-height:38px;border-radius:10px!important}
+.carto-size-presets button.active{background:#dbeafe!important;border-color:#60a5fa!important;color:#1d4ed8!important}
+.carto-color-wrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px}
+.carto-color-input{width:58px!important;height:38px!important;padding:3px!important;border:1px solid #b8c2d2!important;border-radius:10px!important;background:#fff!important;cursor:pointer}
+.carto-color-input::-webkit-color-swatch-wrapper{padding:0}
+.carto-color-input::-webkit-color-swatch{border:0;border-radius:6px}
+.carto-color-input::-moz-color-swatch{border:0;border-radius:6px}
+.carto-pattern-toggle{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;font-weight:700;color:#475569}
+.carto-pattern-toggle input{margin:0}
+.carto-pattern-preview{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:28px}
+.carto-pattern-kind{width:92px;max-width:112px;min-width:82px}
+.carto-pattern-kind:disabled{opacity:.5}
+.carto-dialog-preview{min-height:64px}
+.carto-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:auto;padding-top:2px}
+.carto-dialog-actions button{min-height:38px;padding:8px 14px}
+.carto-texture-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.carto-form-grid{grid-template-columns:1fr}.carto-color-wrap{align-items:flex-start}.carto-texture-grid{grid-template-columns:1fr}.carto-shape-btn{min-height:62px!important}}
+
+
+/* ============================================================
+   EduPixSat — progression et annulation des traitements longs
+   ============================================================ */
+/* La fenêtre reste redimensionnable, sans marque décorative en bas à droite. */
+.handle.h-se::after{ display:none !important; }
+
+/* La zone de redimensionnement latérale est resserrée afin de ne pas
+   intercepter le pointeur posé sur la barre de défilement interne. */
+.win:not(.maximized) .h-e,
+.win:not(.maximized) .h-w{ width:5px; }
+.win:not(.maximized) .h-e{ right:0; }
+.win:not(.maximized) .h-w{ left:0; }
+
+/* Réorganisation directe des lignes de légende. */
+.carto-legend-row{ transition:box-shadow .12s ease, opacity .12s ease, transform .12s ease; }
+.carto-legend-row.is-dragging{ opacity:.52; box-shadow:0 8px 20px rgba(15,23,42,.14); }
+.carto-legend-row.drag-over{ box-shadow:0 -3px 0 #2563eb, 0 4px 12px rgba(15,23,42,.08); }
+.carto-drag-handle{
+  flex:0 0 24px; width:24px; height:30px; display:inline-flex;
+  align-items:center; justify-content:center; border:0; background:transparent;
+  color:#64748b; cursor:grab; user-select:none; touch-action:none;
+  font-size:18px; line-height:1; padding:0; border-radius:7px;
+}
+.carto-drag-handle:hover{ background:#eef2ff; color:#1d4ed8; }
+.carto-drag-handle:active{ cursor:grabbing; }
+.win.canvas-pan-active > .content > canvas{
+  box-shadow:inset 0 0 0 2px rgba(0,120,215,.28);
+  cursor:grabbing;
+}
+
+
+/* Actions principales du croquis : même largeur et espacement régulier. */
+.carto-main-actions{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+}
+.carto-main-actions > button{
+ display:block;
+ width:100%;
+ box-sizing:border-box;
+ margin:0;
+ text-align:center;
+}
+
+/* ============================================================
+   EduPixSat v1.9.7 — lecture guidée image / carte
+   Commandes discrètes du visualisateur RVB, harmonisées avec les
+   panneaux flottants de l'application.
+   ============================================================ */
+.rgb-view-controls{
+  position:absolute; left:10px; right:10px; bottom:10px; z-index:1001;
+  display:flex; align-items:flex-end; justify-content:space-between; gap:10px;
+  pointer-events:none;
+}
+.rgb-view-controls button,
+.rgb-map-panel{ pointer-events:auto; }
+.rgb-view-controls button:disabled{ opacity:.5; cursor:not-allowed; }
+.rgb-map-panel{
+  min-width:250px; max-width:min(390px, 64%); padding:8px 10px;
+  border:1px solid rgba(15,23,42,.62); border-radius:10px;
+  background:rgba(255,255,255,.94); box-shadow:0 3px 14px rgba(15,23,42,.14);
+  backdrop-filter:blur(5px); font-size:12px; color:#334155;
+}
+.rgb-map-toggle{ display:flex; align-items:center; gap:7px; font-weight:700; cursor:pointer; }
+.rgb-map-toggle input{ margin:0; }
+.rgb-map-range{ display:none; margin-top:7px; }
+.rgb-map-panel.is-active .rgb-map-range{ display:block; }
+.rgb-map-range-labels{ display:flex; justify-content:space-between; gap:10px; margin-bottom:2px; font-size:11px; color:#64748b; }
+.rgb-map-range input{ display:block; width:100%; margin:0; padding:0; }
+.rgb-map-message{ display:none; margin-top:6px; font-size:11px; line-height:1.3; color:#64748b; }
+.rgb-map-panel.has-message .rgb-map-message{ display:block; }
+.rgb-leaflet-host{ position:absolute; inset:0; z-index:2; background:#e5e7eb; }
+@media(max-width:720px){
+  .rgb-view-controls{ flex-wrap:wrap; align-items:stretch; }
+  .rgb-view-controls > button{ order:1; flex:0 0 auto; }
+  .rgb-map-panel{ order:2; flex:1 1 220px; min-width:0; max-width:none; }
+}
+
+/* Language switch */
+.languageSwitch{display:flex;align-items:center;gap:2px;margin-left:auto;border:1px solid rgba(0,0,0,.18);border-radius:8px;padding:2px;background:#fff}
+.langBtn{border:0;background:transparent;border-radius:6px;padding:3px 6px;font:inherit;font-size:11px;font-weight:800;line-height:1.2;cursor:pointer;opacity:.62}
+.langBtn[aria-pressed="true"]{background:#e7e9ed;opacity:1}
+@media (max-width:760px){.languageSwitch{margin-left:auto}.langBtn{padding:4px 6px}}

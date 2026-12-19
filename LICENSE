@@ -1,0 +1,46 @@
+MIT License
+
+Copyright (c) 2026 Gwenaël Régnier
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------------------------------------------
+Exclusion : logo et image d'accueil / Exclusion: logo and home image
+----------------------------------------------------------------------------
+
+Le logo EduPixSat (assets/EduPixSat-Logo.jpg) et l'image d'accueil
+(assets/EduPixSat_img.jpg) ne sont PAS couverts par la licence MIT ci-dessus.
+Ils restent la propriété de Gwenaël Régnier, tous droits réservés.
+
+Ils peuvent être conservés à l'identique dans une copie non modifiée du dépôt
+ou de l'application, et reproduits pour présenter ou citer EduPixSat. Toute
+version modifiée ou dérivée du logiciel doit les remplacer par ses propres
+visuels et ne doit pas laisser croire qu'elle est la version officielle
+d'EduPixSat. Toute autre utilisation demande l'accord écrit de l'auteur
+(edupixsat@grweb.fr).
+
+The EduPixSat logo (assets/EduPixSat-Logo.jpg) and the home image
+(assets/EduPixSat_img.jpg) are NOT covered by the MIT License above. All rights
+are reserved by Gwenaël Régnier. They may be kept unchanged in an unmodified
+copy of the repository or application, and reproduced to present or cite
+EduPixSat. Modified or derived versions of the software must replace them with
+their own visuals and must not suggest that they are the official EduPixSat.
+Any other use requires the author's written permission (edupixsat@grweb.fr).
+
+Les composants tiers conservent leur propre licence : voir THIRD-PARTY-NOTICES.md.
